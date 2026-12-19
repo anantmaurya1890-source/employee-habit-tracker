@@ -194,7 +194,8 @@
 
     <script>
         // Configuration
-        const API_BASE = 'http://localhost:8002';
+        // Relative to current origin (backend serves frontend on same domain in production)
+const API_BASE = '';
         let currentUser = null;
         let habits = [];
         let authToken = localStorage.getItem('authToken');
