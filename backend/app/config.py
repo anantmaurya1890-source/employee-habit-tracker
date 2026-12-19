@@ -1,10 +1,11 @@
 from pydantic_settings import BaseSettings
+import os
 from typing import Optional
 
 
 class Settings(BaseSettings):
     # Database
-    DATABASE_URL: str = "sqlite+aiosqlite:///./habit_tracker.db"
+    DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite+aiosqlite:///./habit_tracker.db")
 
     # Security
     SECRET_KEY: str = "your-secret-key-change-in-production"

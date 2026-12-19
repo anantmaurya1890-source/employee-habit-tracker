@@ -533,7 +533,7 @@
                     body: JSON.stringify({ habit_id: habitId })
                 });
 
-                if (res.status === 200) {
+                if (res.status === 200 || res.status === 204) {
                     // Log was removed
                     await fetchHabits();
                 } else if (res.ok) {

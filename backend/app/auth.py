@@ -48,8 +48,12 @@ async def get_current_employee(
     )
     try:
         payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
-        employee_id: int = payload.get("sub")
+        employee_id = payload.get("sub")
         if employee_id is None:
+            raise credentials_exception
+        try:
+            employee_id = int(employee_id)
+        except (TypeError, ValueError):
             raise credentials_exception
         token_data = TokenData(employee_id=employee_id)
     except JWTError:

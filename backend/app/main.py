@@ -48,11 +48,6 @@ if os.path.exists(FRONTEND_DIR):
         return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))
 
 
-@app.get("/")
-async def root():
-    return {"message": "Employee Habit Tracker API", "version": "1.0.0"}
-
-
 @app.get("/health")
 async def health_check():
     return {"status": "healthy"}

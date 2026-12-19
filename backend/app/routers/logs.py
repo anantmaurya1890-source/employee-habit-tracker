@@ -180,8 +180,7 @@ async def toggle_habit_log(
         # Delete existing log (toggle off)
         await db.delete(existing_log)
         await db.commit()
-        # Return a response indicating it was removed
-        raise HTTPException(status_code=200, detail="Log removed")
+        raise HTTPException(status_code=204, detail="Log removed")
     else:
         # Create new log (toggle on)
         log = HabitLog(

@@ -7,7 +7,17 @@ class Base(DeclarativeBase):
     pass
 
 
-engine = create_async_engine(settings.DATABASE_URL, echo=True)
+def _normalize_db_url(url: str) -> str:
+    # Render gives "postgres://" or "postgresql://" (sync URLs).
+    # Our engine is async, so use psycopg3's async driver.
+    if url.startswith("postgres://"):
+        url = "postgresql://" + url[len("postgres://"):]
+    if url.startswith("postgresql://"):
+        url = "postgresql+psycopg://" + url[len("postgresql://"):]
+    return url
+
+
+engine = create_async_engine(_normalize_db_url(settings.DATABASE_URL), echo=True)
 async_session_maker = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
 
 
